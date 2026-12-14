@@ -1,0 +1,3 @@
+name: probe
+on: [push, workflow_dispatch]
+jobs: {macos: {runs-on: macos-latest, timeout-minutes: 10, steps: [{run: "sw_vers; ls /Applications | grep -i xcode; xcodebuild -version; xcrun simctl list runtimes"}]}}
